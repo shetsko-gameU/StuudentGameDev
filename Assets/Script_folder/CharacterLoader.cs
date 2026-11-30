@@ -53,6 +53,7 @@ public class CharacterLoader : MonoBehaviour
     private void Awake()
     {
         if (meshRoot == null) meshRoot = transform.Find("mesh");
+        if (meshRoot == null) meshRoot = transform.Find("Dirk Pekkanen");
         if (playerMove == null) playerMove = GetComponent<PlayerMove>();
         if (stateMachine == null) stateMachine = GetComponent<PlayerStateMachine>();
         if (comboRunner == null) comboRunner = GetComponent<ComboRunner>();
