@@ -2739,7 +2739,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 8.599976, y: -43}
+  m_AnchoredPosition: {x: 11.22998, y: -28.790009}
   m_SizeDelta: {x: 259.5, y: 59.5}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &5243435034865119173
@@ -5576,8 +5576,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4278190080
+  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -6671,8 +6671,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4278190080
+  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -7866,7 +7866,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4200794536063910841}
   - component: {fileID: 1555711960486680149}
-  - component: {fileID: 4825567412349413394}
+  - component: {fileID: 4598095462519440473}
   m_Layer: 5
   m_Name: Progress Bar
   m_TagString: Untagged
@@ -7947,7 +7947,7 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &4825567412349413394
+--- !u!114 &4598095462519440473
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -7956,12 +7956,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 8370569496823835629}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 521c0acfcde5e5547acad2d2af4b734e, type: 3}
+  m_Script: {fileID: 11500000, guid: 6d0887bcca2d044968a423c1da0cd353, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HealthBarUI
-  stats: {fileID: 0}
+  m_EditorClassIdentifier: Assembly-CSharp::WaveProgressBarUI
   slider: {fileID: 1555711960486680149}
-  healthText: {fileID: 6404183585895187485}
+  waveText: {fileID: 6404183585895187485}
 --- !u!1 &8596594469776438068
 GameObject:
   m_ObjectHideFlags: 0

@@ -161,6 +161,7 @@ public class EnemyManager : MonoBehaviour
     private void HandleEnemyDied(EnemyBase enemyBase)
     {
         EnemiesInWave.Remove(enemyBase);
+        WaveProgressBarUI.Instance.UpdateWaveProgress();
     }
 
     public void OnTriggerEnter(Collider other)
