@@ -77,10 +77,19 @@ public class Inventory : MonoBehaviour
             return;
         }
 
-        foreach (RawImage UIslot in inventory.GetComponentsInChildren<RawImage>())
+        //foreach (RawImage UIslot in inventory.GetComponentsInChildren<RawImage>())
+        //{
+        //    UISlots.Add(UIslot);
+        //}
+        foreach (Transform child in inventory.transform)
         {
-            UISlots.Add(UIslot);
+            foreach (Transform child2 in child)
+            {   
+                 Debug.Log(child2.name);
+                 UISlots.Add(child2.GetComponentInChildren<RawImage>());
+            }
         }
+        RefreshUI();
     }
     // ------------------------------------------------------------------ Consuming items
 

@@ -141,7 +141,10 @@ public class CharacterLoader : MonoBehaviour
         RebindAnimator(animator, oldAnimator, oldMesh);
 
         if (character.combo != null && comboRunner != null)
+        { 
             comboRunner.combo = character.combo;
+            //comboRunner.combo.hits[0].hitCheckDelay=animator.
+        }    
 
         if (attackHitbox != null)
         {

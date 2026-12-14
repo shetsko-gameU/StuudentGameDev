@@ -125,6 +125,7 @@ public class ComboRunner : MonoBehaviour
 
             if (chainTimer >= windowDuration)
             {
+                Debug.Log("Timeout");
                 // Player didn't press in time — reset the combo
                 inChainWindow = false;
                 currentHitIndex = 0;
@@ -227,7 +228,8 @@ public class ComboRunner : MonoBehaviour
     private IEnumerator ResolveHit(ComboHitData hitData, int hitIndex, float damage, bool isFirst, bool isLast)
     {
         hitActive = true;
-
+        //hitData.hitCheckDelay = animator.GetCurrentAnimatorClipInfo(0)[0].clip.length / animator.GetCurrentAnimatorStateInfo(0).speed;
+        //Debug.Log(hitData.hitCheckDelay);
         // Wait for the hit check delay (sync with swing animation)
         if (hitData.hitCheckDelay > 0f)
             yield return new WaitForSeconds(hitData.hitCheckDelay);
