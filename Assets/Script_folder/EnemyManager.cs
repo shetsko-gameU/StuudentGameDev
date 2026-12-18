@@ -89,7 +89,7 @@ public class EnemyManager : MonoBehaviour
         if (EnemyTypes == null || EnemyTypes.Length == 0 || SpawnLocations == null || SpawnLocations.Count == 0 || EnemiesPerWave == null)
             return;
 
-        if (EnemyWave >= EnemiesPerWave.Count)
+        if (EnemyWave >= EnemiesPerWave.Count && allWavesCleared == false)
         {
             allWavesCleared = true;
             Debug.Log($"EnemyManager on '{name}': All waves cleared.");
