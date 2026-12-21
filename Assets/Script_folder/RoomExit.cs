@@ -16,7 +16,7 @@ public class RoomExit : MonoBehaviour
 {
     [Header("References")]
     [Tooltip("Auto-found if on the same GameObject.")]
-    public EnemyManager enemyManager;
+    public EnemyManager[] enemyManagers;
 
     [Header("Portal / Door")]
     [Tooltip("The portal or door object to reveal once the last wave is cleared. " +
@@ -26,17 +26,18 @@ public class RoomExit : MonoBehaviour
     [Header("Next Scene")]
     [Tooltip("Scene to load when the player walks into the portal. Must be added to Build Settings.")]
     public string nextSceneName;
+    int numberOfEnemyManagersCleared = 0;
 
     private void Awake()
     {
-        if (enemyManager == null)
-            enemyManager = GetComponent<EnemyManager>();
+        if (enemyManagers == null || enemyManagers.Length == 0)
+            enemyManagers = FindObjectsByType<EnemyManager>(FindObjectsSortMode.None);
 
         if (portalOrDoor == null)
         {
             Debug.LogWarning($"RoomExit on '{name}': No portalOrDoor assigned — nothing will appear when the waves clear.");
         }
-        else if (enemyManager == null)
+        else if (enemyManagers == null || enemyManagers.Length == 0)
         {
             // No EnemyManager to ever fire OnAllWavesCleared — leave the portal open
             // instead of hiding it and never being able to reveal it again.
@@ -50,18 +51,35 @@ public class RoomExit : MonoBehaviour
 
     private void OnEnable()
     {
-        if (enemyManager != null)
-            enemyManager.OnAllWavesCleared += HandleAllWavesCleared;
+        if (enemyManagers != null)
+        {
+            foreach (EnemyManager manager in enemyManagers)
+            {
+                if (manager != null)
+                    manager.OnAllWavesCleared += HandleWavesCleared;
+            }
+        }
     }
 
     private void OnDisable()
     {
-        if (enemyManager != null)
-            enemyManager.OnAllWavesCleared -= HandleAllWavesCleared;
+        if (enemyManagers != null)
+        {
+            foreach (EnemyManager manager in enemyManagers)
+            {
+                if (manager != null)
+                    manager.OnAllWavesCleared -= HandleWavesCleared;
+            }
+        }
     }
 
-    private void HandleAllWavesCleared()
+    private void HandleWavesCleared()
     {
+        numberOfEnemyManagersCleared++;
+
+        if (numberOfEnemyManagersCleared < enemyManagers.Length)
+            return;
+
         if (portalOrDoor != null)
             portalOrDoor.SetActive(true);
     }
