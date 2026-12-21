@@ -22,7 +22,7 @@ MonoBehaviour:
     minValue: 20
     maxValue: 20
     step: 0
-    canStack: 0
-    maxStacks: 0
+    canStack: 1
+    maxStacks: 3
   Image: {fileID: 8400000, guid: 16519622f8eb47f0847fcde7e16a498f, type: 2}
-  EffectDescription:
+  EffectDescription: health up

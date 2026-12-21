@@ -82,6 +82,7 @@ public class RoastedSlimeAbilitySO : AbilitySO
             yield return new WaitForSeconds(tickInterval);
             elapsed += tickInterval;
         }
+        //remove rain effect after elapsed time
     }
 
     private void DamageInRadius(Vector3 center)

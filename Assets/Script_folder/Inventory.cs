@@ -103,6 +103,7 @@ public class Inventory : MonoBehaviour
 
         InventoryItem item = InventorySlots[index];
         if (item == null || item.ModifierSO == null) return null;
+       
 
         RolledModifierInstance rolled = ModifierRoller.Roll(item.ModifierSO);
 
