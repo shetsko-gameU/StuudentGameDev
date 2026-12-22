@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections;
+using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -90,6 +91,13 @@ public class ComboRunner : MonoBehaviour
 
     // ------------------------------------------------------------------ Lifecycle
 
+    public GameObject swordSwingVFX;
+    public GameObject swordSwingVFX2;
+    public Transform VFXpos;
+    public Transform VFXpos2;
+    public float VFXscale;
+
+    // ------------------------------------------------------------------ VFX
     private void Awake()
     {
         if (stats == null)
@@ -178,6 +186,7 @@ public class ComboRunner : MonoBehaviour
         bool isLast = IsLastHit;
         int hitIndex = currentHitIndex;
         float damage = stats != null
+
             ? stats.Attack * hitData.damageMultiplier
             : hitData.damageMultiplier;
 
@@ -220,7 +229,25 @@ public class ComboRunner : MonoBehaviour
             inChainWindow = true;
             chainTimer = 0f;
         }
-
+        GameObject newSwing = Instantiate(swordSwingVFX);
+        newSwing.transform.position = VFXpos.position;
+        newSwing.transform.rotation = VFXpos.rotation;
+        if (currentHitIndex == 2)
+        {
+            newSwing.transform.position = VFXpos2.position;
+            newSwing.transform.rotation = VFXpos2.rotation;
+            //newSwing.transform.localRotation *= Quaternion.Euler(0, 0, 160);
+        }
+        
+        newSwing.transform.localScale = Vector3.one * VFXscale;
+        if (currentHitIndex == 2)
+        {
+            newSwing.transform.SetParent(VFXpos2);
+        }
+        if (currentHitIndex == 1) 
+        {
+            newSwing.transform.SetParent(VFXpos);
+        }
         // Fire the hit after the delay — this is where damage is dealt
         StartCoroutine(ResolveHit(hitData, hitIndex, damage, isFirst, isLast));
     }
